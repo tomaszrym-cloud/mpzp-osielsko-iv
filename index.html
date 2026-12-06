@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitor MPZP „OSIELSKO IV” — 12 MNW</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --warning: #d97706;
+      --success: #16a34a;
+      --error: #dc2626;
+      --link: #2563eb;
+      --placeholder: #94a3b8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1120;
+        --foreground: #f1f5f9;
+        --card: #111827;
+        --border: #1e293b;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --secondary: #1e293b;
+        --secondary-foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --warning: #f59e0b;
+        --success: #22c55e;
+        --error: #ef4444;
+        --link: #60a5fa;
+        --placeholder: #64748b;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-4 sm:p-6">
+  <div class="max-w-5xl mx-auto space-y-5">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-[var(--warning)]/15 text-[var(--warning)] border border-[var(--warning)]/30">
+            Ponowne wyłożenie (od 07.12.2026)
+          </span>
+          <span class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-[var(--primary)]/15 text-[var(--primary)] border border-[var(--primary)]/30">
+            Obszar: 12MNW
+          </span>
+          <span class="text-xs text-[var(--muted-foreground)]">Uchwała X/85/2022</span>
+        </div>
+        <h1 class="text-lg sm:text-xl font-semibold tracking-tight">
+          MPZP „OSIELSKO IV” — Gmina Osielsko
+        </h1>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          Zweryfikowano w BIP: <span id="verifiedDate" class="font-medium text-[var(--foreground)]"><!-- AUTO_VERIFIED_DATE_START -->6 grudnia 2026<!-- AUTO_VERIFIED_DATE_END --></span> ·
+          Auto-monitoring: <span class="font-medium text-[var(--success)]">Codziennie 08:00 Europe/Warsaw</span>
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 shrink-0">
+        <a href="https://bip.osielsko.pl/artykul/1431/22856/ogloszenie-o-ponownym-wylozeniu-do-publicznego-wgladu-projektu-miejscowego-planu-zagospodarowania-przestrzennego" target="_blank" rel="noopener noreferrer"
+           class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">
+          Ogłoszenie (26.11) ↗
+        </a>
+        <a href="https://bip.osielsko.pl/artykul/1431/22865/projekt-miejscowego-planu-zagospodarowania-przestrzennego-przekazany-do-ponownego-publicznego-wgladu" target="_blank" rel="noopener noreferrer"
+           class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition">
+          Dokumenty (02.12) ↗
+        </a>
+      </div>
+    </header>
+
+    <!-- Key Deadlines Banner -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+        <div class="text-xs text-[var(--muted-foreground)]">Ponowne wyłożenie</div>
+        <div class="mt-1 text-base font-semibold">07.12.2026 – 12.01.2027</div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]">Godz. 8:00–14:00 · UG Osielsko, ul. Jana Pawła II 28 oraz BIP</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--primary)]/50 rounded-xl p-4">
+        <div class="text-xs text-[var(--primary)] font-medium">Dyskusja publiczna</div>
+        <div class="mt-1 text-base font-semibold text-[var(--primary)]">16 grudnia 2026, godz. 10:00</div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]">Urząd Gminy Osielsko, ul. Jana Pawła II 28</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--error)]/50 rounded-xl p-4">
+        <div class="text-xs text-[var(--error)] font-medium">Ostateczny termin uwag</div>
+        <div class="mt-1 text-base font-semibold text-[var(--error)]">29 stycznia 2027 (nieprzekraczalny)</div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]">Wyłącznie na urzędowym formularzu (ul. Szosa Gdańska 55A / e-mail / e-Doręczenia)</div>
+      </div>
+    </section>
+
+    <!-- Procedural Progress -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5">
+      <h2 class="text-sm font-semibold mb-3">Postęp procedury planistycznej</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 text-xs">
+        <div class="p-2.5 rounded-lg border border-[var(--success)]/40 bg-[var(--success)]/10">
+          <div class="font-semibold text-[var(--success)]">1. Przystąpienie</div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">16.09.2025 ✓</div>
+        </div>
+        <div class="p-2.5 rounded-lg border border-[var(--success)]/40 bg-[var(--success)]/10">
+          <div class="font-semibold text-[var(--success)]">2. Uzgodnienia</div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">18.02.2026 ✓</div>
+        </div>
+        <div class="p-2.5 rounded-lg border border-[var(--success)]/40 bg-[var(--success)]/10">
+          <div class="font-semibold text-[var(--success)]">3. I wyłożenie</div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">07–08.2026 ✓</div>
+        </div>
+        <div class="p-2.5 rounded-lg border border-[var(--success)]/40 bg-[var(--success)]/10">
+          <div class="font-semibold text-[var(--success)]">4. Rozpatrzenie uwag</div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">Zarz. 76/2026 ✓</div>
+        </div>
+        <div class="p-2.5 rounded-lg border border-[var(--primary)] bg-[var(--primary)]/10">
+          <div class="font-semibold text-[var(--primary)]">5. II wyłożenie</div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">07.12–29.01 ●</div>
+        </div>
+        <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]/50">
+          <div class="font-semibold text-[var(--muted-foreground)]">6. Uchwalenie</div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">Rada Gminy / Dz.Urz.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Grid: Mini-Calendar + Area 12MNW / How to submit -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+      <!-- Mini Calendar -->
+      <section class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-4">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-semibold">Mini-kalendarz terminów</h2>
+            <div class="flex items-center gap-1">
+              <button id="prevMonth" class="px-2 py-1 text-xs rounded border border-[var(--border)] hover:bg-[var(--background)]">‹</button>
+              <span id="monthLabel" class="text-xs font-medium px-2 min-w-[110px] text-center">Grudzień 2026</span>
+              <button id="nextMonth" class="px-2 py-1 text-xs rounded border border-[var(--border)] hover:bg-[var(--background)]">›</button>
+            </div>
+          </div>
+
+          <div class="flex gap-1.5 mb-3 text-xs">
+            <button data-jump="2026-12-16" class="jump-btn px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--muted-foreground)]">16.12 Dyskusja</button>
+            <button data-jump="2027-01-12" class="jump-btn px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--muted-foreground)]">12.01 Koniec wglądu</button>
+            <button data-jump="2027-01-29" class="jump-btn px-2 py-1 rounded border border-[var(--error)]/40 hover:border-[var(--error)] text-[var(--error)]">29.01 Uwagi</button>
+          </div>
+
+          <div class="grid grid-cols-7 gap-1 text-center text-xs text-[var(--muted-foreground)] mb-1">
+            <div>Pn</div><div>Wt</div><div>Śr</div><div>Cz</div><div>Pt</div><div>So</div><div>Nd</div>
+          </div>
+          <div id="calendarGrid" class="grid grid-cols-7 gap-1 text-xs"></div>
+        </div>
+
+        <!-- Selected Day Details -->
+        <div class="border-t border-[var(--border)] pt-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span id="selectedDateLabel" class="text-xs font-semibold">16 grudnia 2026</span>
+            <span class="text-xs text-[var(--muted-foreground)]">Kliknij dzień</span>
+          </div>
+          <div id="selectedDayEvents" class="text-xs text-[var(--muted-foreground)] space-y-1.5"></div>
+
+          <!-- Add personal note -->
+          <form id="noteForm" class="flex gap-1.5 pt-1">
+            <input id="noteInput" type="text" placeholder="Dodaj własny termin / notatkę..."
+                   class="flex-1 min-w-0 px-2.5 py-1.5 text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            <button type="submit" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 shrink-0">
+              Dodaj
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Right Column: 12MNW Parameters + How to Submit Remarks -->
+      <section class="lg:col-span-7 space-y-5">
+        <!-- 12MNW Summary -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-semibold">Ustalenia dla obszaru 12MNW (z projektu 02.12.2026)</h2>
+            <a href="https://bip.osielsko.pl/attachments/download/34437" target="_blank" rel="noopener noreferrer" class="text-xs text-[var(--link)] hover:underline shrink-0">PDF uchwały ↗</a>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">Zabudowa</div>
+              <div class="font-semibold mt-0.5">1 bud. mieszkalny</div>
+              <div class="text-[var(--muted-foreground)]">wolnostojący</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">Wysokość / dach</div>
+              <div class="font-semibold mt-0.5">maks. 10 m (2 kond.)</div>
+              <div class="text-[var(--muted-foreground)]">dach 15°–50°</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">Pow. biolog. czynna</div>
+              <div class="font-semibold mt-0.5">min. 60%</div>
+              <div class="text-[var(--muted-foreground)]">zabudowa maks. 40%</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">Min. działka</div>
+              <div class="font-semibold mt-0.5">900 m²</div>
+              <div class="text-[var(--muted-foreground)]">nowo wydzielana</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">Garaż / wiata</div>
+              <div class="font-semibold mt-0.5">maks. 5 m</div>
+              <div class="text-[var(--muted-foreground)]">dach 1,5°–45°</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">Parking / renta</div>
+              <div class="font-semibold mt-0.5">min. 2 m.p. / lokal</div>
+              <div class="text-[var(--muted-foreground)]">renta plan. 30%</div>
+            </div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--warning)]/10 border border-[var(--warning)]/40 text-xs">
+            <span class="font-semibold text-[var(--warning)]">Uwaga (rysunek planu):</span>
+            Przez teren <span class="font-semibold">12MNW</span> po przekątnej (SW–NE) przebiega <strong>strefa ograniczonego użytkowania od linii 15 kV</strong> (zakaz zabudowy na pobyt ludzi, wiat i wysokiej zieleni — przestaje obowiązywać po likwidacji linii). Warto sprawdzić położenie swojej działki względem tej strefy.
+          </div>
+        </div>
+
+        <!-- How to submit uwagi -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-2.5 text-xs">
+          <h2 class="text-sm font-semibold">Jak złożyć uwagi do 29 stycznia 2027 r.</h2>
+          <p class="text-[var(--muted-foreground)]">
+            Uwagi składa się do <strong>Wójta Gminy Osielsko</strong> wyłącznie na <strong>urzędowym formularzu</strong> (pobierz z
+            <a href="https://bip.osielsko.pl/artykul/864/10011/plan-osielsko" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">BIP formularz ↗</a>)
+            z podaniem imienia i nazwiska, adresu oraz oznaczenia działki:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="font-semibold">Papierowo</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">UG Osielsko, ul. Szosa Gdańska 55A, 86-031 Osielsko</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="font-semibold">E-mail</div>
+              <div class="font-mono text-[var(--foreground)] mt-0.5">gmina@osielsko.pl</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="font-semibold">e-Doręczenia</div>
+              <div class="font-mono text-[var(--foreground)] mt-0.5 break-all">AE:PL-25451-10130-BRDSH-11</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- All Current BIP Documents & Downloads -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm font-semibold">Wszystkie obecne dokumenty BIP i pliki do pobrania</h2>
+        <span class="text-xs text-[var(--muted-foreground)]">Automatycznie uzupełniane o nowe wpisy</span>
+      </div>
+
+      <!-- Direct Downloads (Newest Re-Viewing 02.12.2026) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+        <a href="https://bip.osielsko.pl/attachments/download/34437" target="_blank" rel="noopener noreferrer"
+           class="p-2.5 rounded-lg bg-[var(--primary)]/10 border border-[var(--primary)]/30 hover:border-[var(--primary)] transition block">
+          <div class="font-semibold text-[var(--primary)]">📄 Tekst uchwały + uzasadnienie + rysunek ↗</div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">PDF · 10,81 MB (ponowne wyłożenie 02.12.2026)</div>
+        </a>
+        <a href="https://bip.osielsko.pl/attachments/download/34436" target="_blank" rel="noopener noreferrer"
+           class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition block">
+          <div class="font-semibold text-[var(--link)]">🌿 Prognoza środowiskowa ↗</div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">PDF · 991 kB (ponowne wyłożenie 02.12.2026)</div>
+        </a>
+        <a href="https://bip.osielsko.pl/attachments/download/34435" target="_blank" rel="noopener noreferrer"
+           class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition block">
+          <div class="font-semibold text-[var(--link)]">🗺️ Dane przestrzenne (załącznik GML) ↗</div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">GML · 11 kB (ponowne wyłożenie 02.12.2026)</div>
+        </a>
+      </div>
+
+      <!-- All BIP Articles + Key Portals -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pt-1">
+        <!-- AUTO_BIP_DOCS_START -->
+        <!-- AUTO_BIP_DOCS_END -->
+        <a href="https://bip.osielsko.pl/artykul/1431/22865/projekt-miejscowego-planu-zagospodarowania-przestrzennego-przekazany-do-ponownego-publicznego-wgladu" target="_blank" rel="noopener noreferrer"
+           class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition flex items-center justify-between gap-2">
+          <span class="truncate"><span class="font-mono text-[var(--muted-foreground)] mr-1.5">02.12.2026</span>Projekt przekazany do ponownego wglądu</span>
+          <span class="text-[var(--link)] shrink-0">↗</span>
+        </a>
+        <a href="https://bip.osielsko.pl/artykul/1431/22856/ogloszenie-o-ponownym-wylozeniu-do-publicznego-wgladu-projektu-miejscowego-planu-zagospodarowania-przestrzennego" target="_blank" rel="noopener noreferrer"
+           class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition flex items-center justify-between gap-2">
+          <span class="truncate"><span class="font-mono text-[var(--muted-foreground)] mr-1.5">26.11.2026</span>Ogłoszenie o ponownym wyłożeniu</span>
+          <span class="text-[var(--link)] shrink-0">↗</span>
+        </a>
+        <a href="https://bip.osielsko.pl/zarzadzenie/22621/zarzadzenie-nr-76-2026" target="_blank" rel="noopener noreferrer"
+           class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition flex items-center justify-between gap-2">
+          <span class="truncate"><span class="font-mono text-[var(--muted-foreground)] mr-1.5">14.09.2026</span>Zarządzenie nr 76/2026 (rozpatrzenie uwag)</span>
+          <span class="text-[var(--link)] shrink-0">↗</span>
+        </a>
+        <a href="https://bip.osielsko.pl/artykul/1431/22464/projekt-planu-miejscowego-wraz-z-prognoza-oddzialywania-na-srodowisko-wylozony-do-publicznego-wgladu" target="_blank" rel="noopener noreferrer"
+           class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition flex items-center justify-between gap-2">
+          <span class="truncate"><span class="font-mono text-[var(--muted-foreground)] mr-1.5">03.07.2026</span>Projekt planu + prognoza (I wyłożenie)</span>
+          <span class="text-[var(--link)] shrink-0">↗</span>
+        </a>
+        <a href="https://bip.osielsko.pl/artykul/1431/22424/ogloszenie-o-wylozeniu-do-publicznego-wgladu-projektu-miejscowego-planu-zagospodarowania-przestrzennego-dla-terenow-polozonych-w-osielsku-gmina-osielsko-osie" target="_blank" rel="noopener noreferrer"
+           class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition flex items-center justify-between gap-2">
+          <span class="truncate"><span class="font-mono text-[var(--muted-foreground)] mr-1.5">24.06.2026</span>Ogłoszenie o I wyłożeniu do wglądu</span>
+          <span class="text-[var(--link)] shrink-0">↗</span>
+        </a>
+        <a href="https://bip.osielsko.pl/artykul/1431/22046/projekt-aktu-planowania-przestrzennego-przekazywany-do-uzgodnien-i-opiniowania" target="_blank" rel="noopener noreferrer"
+           class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition flex items-center justify-between gap-2">
+          <span class="truncate"><span class="font-mono text-[var(--muted-foreground)] mr-1.5">18.02.2026</span>Projekt przekazany do uzgodnień i opiniowania</span>
+          <span class="text-[var(--link)] shrink-0">↗</span>
+        </a>
+        <a href="https://bip.osielsko.pl/artykul/1431/21552/obwieszczenie-o-przystapieniu-miejscowego-planu-zagospodarowania-przestrzennego" target="_blank" rel="noopener noreferrer"
+           class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition flex items-center justify-between gap-2">
+          <span class="truncate"><span class="font-mono text-[var(--muted-foreground)] mr-1.5">16.09.2025</span>Obwieszczenie o przystąpieniu do MPZP</span>
+          <span class="text-[var(--link)] shrink-0">↗</span>
+        </a>
+        <a href="https://bip.osielsko.pl/artykul/1431/21551/dane-przestrzenne" target="_blank" rel="noopener noreferrer"
+           class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition flex items-center justify-between gap-2">
+          <span class="truncate"><span class="font-mono text-[var(--muted-foreground)] mr-1.5">16.09.2025</span>Dane przestrzenne (przystąpienie)</span>
+          <span class="text-[var(--link)] shrink-0">↗</span>
+        </a>
+        <a href="https://bip.osielsko.pl/artykul/1431/21550/uchwala-o-przystapieniu-do-sporzadzenia-miejscowego-planu" target="_blank" rel="noopener noreferrer"
+           class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition flex items-center justify-between gap-2">
+          <span class="truncate"><span class="font-mono text-[var(--muted-foreground)] mr-1.5">16.09.2025</span>Uchwała X/85/2022 o przystąpieniu</span>
+          <span class="text-[var(--link)] shrink-0">↗</span>
+        </a>
+        <a href="https://osielsko.e-mapa.net/legislacja/mpzp/11942.html" target="_blank" rel="noopener noreferrer"
+           class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition flex items-center justify-between gap-2">
+          <span class="truncate"><span class="font-mono text-[var(--muted-foreground)] mr-1.5">e-mapa</span>Legislacja APP (11942) + Rejestr planów</span>
+          <span class="text-[var(--link)] shrink-0">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Full Timeline -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="text-sm font-semibold">Pełny dziennik zdarzeń i dokumentów BIP</h2>
+        <div class="flex gap-1 text-xs">
+          <button data-filter="all" class="filter-btn px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)]">Wszystkie</button>
+          <button data-filter="upcoming" class="filter-btn px-2.5 py-1 rounded-md border border-[var(--border)] text-[var(--muted-foreground)]">Nadchodzące</button>
+          <button data-filter="bip" class="filter-btn px-2.5 py-1 rounded-md border border-[var(--border)] text-[var(--muted-foreground)]">Historia BIP</button>
+        </div>
+      </div>
+      <div id="timelineList" class="space-y-2"></div>
+    </section>
+
+  </div>
+
+  <script>
+    const MONTH_NAMES = [
+      'Styczeń', 'Luty', 'Marzec', 'Kwiecień', 'Maj', 'Czerwiec',
+      'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień'
+    ];
+
+    const AUTO_EVENTS = [
+      /* AUTO_EVENTS_START */
+      /* AUTO_EVENTS_END */
+    ];
+
+    const BASE_EVENTS = [
+      {
+        date: '2027-01-29',
+        title: 'OSTATECZNY termin składania uwag do projektu MPZP „OSIELSKO IV”',
+        desc: 'Nieprzekraczalny termin. Wymagany urzędowy formularz (ul. Szosa Gdańska 55A / gmina@osielsko.pl / e-Doręczenia).',
+        type: 'upcoming',
+        badge: 'Termin uwag',
+        urgent: true,
+        url: 'https://bip.osielsko.pl/artykul/1431/22856/ogloszenie-o-ponownym-wylozeniu-do-publicznego-wgladu-projektu-miejscowego-planu-zagospodarowania-przestrzennego'
+      },
+      {
+        date: '2027-01-12',
+        title: 'Zakończenie ponownego wyłożenia do publicznego wglądu',
+        desc: 'Ostatni dzień wglądu w Urzędzie Gminy Osielsko (ul. Jana Pawła II 28, godz. 8:00–14:00) oraz w BIP.',
+        type: 'upcoming',
+        badge: 'Koniec wglądu',
+        url: 'https://bip.osielsko.pl/artykul/1431/22856/ogloszenie-o-ponownym-wylozeniu-do-publicznego-wgladu-projektu-miejscowego-planu-zagospodarowania-przestrzennego'
+      },
+      {
+        date: '2026-12-16',
+        title: 'Dyskusja publiczna nad projektem MPZP „OSIELSKO IV” (godz. 10:00)',
+        desc: 'Urząd Gminy Osielsko, ul. Jana Pawła II 28. Możliwość zadania pytań dot. obszaru 12MNW i strefy 15 kV.',
+        type: 'upcoming',
+        badge: 'Spotkanie 10:00',
+        url: 'https://bip.osielsko.pl/artykul/1431/22856/ogloszenie-o-ponownym-wylozeniu-do-publicznego-wgladu-projektu-miejscowego-planu-zagospodarowania-przestrzennego'
+      },
+      {
+        date: '2026-12-07',
+        title: 'Start ponownego wyłożenia do publicznego wglądu',
+        desc: 'Wyłożenie trwa od 07.12.2026 do 12.01.2027 w godz. 8:00–14:00 (ul. Jana Pawła II 28 oraz BIP).',
+        type: 'upcoming',
+        badge: 'Start wglądu',
+        url: 'https://bip.osielsko.pl/artykul/1431/22856/ogloszenie-o-ponownym-wylozeniu-do-publicznego-wgladu-projektu-miejscowego-planu-zagospodarowania-przestrzennego'
+      },
+      {
+        date: '2026-12-02',
+        title: 'Publikacja dokumentów do ponownego wyłożenia',
+        desc: 'Tekst uchwały z uzasadnieniem i rysunkiem (10.81 MB PDF), prognoza środowiskowa (991 kB) oraz załącznik GML.',
+        type: 'bip',
+        badge: 'Dokumenty',
+        url: 'https://bip.osielsko.pl/artykul/1431/22865/projekt-miejscowego-planu-zagospodarowania-przestrzennego-przekazany-do-ponownego-publicznego-wgladu'
+      },
+      {
+        date: '2026-11-26',
+        title: 'Ogłoszenie o ponownym wyłożeniu do publicznego wglądu',
+        desc: 'Wójt Gminy Osielsko ogłosił terminy II wyłożenia, dyskusji publicznej (16.12) i składania uwag (29.01.2027).',
+        type: 'bip',
+        badge: 'Ogłoszenie',
+        url: 'https://bip.osielsko.pl/artykul/1431/22856/ogloszenie-o-ponownym-wylozeniu-do-publicznego-wgladu-projektu-miejscowego-planu-zagospodarowania-przestrzennego'
+      },
+      {
+        date: '2026-09-14',
+        title: 'Zarządzenie nr 76/2026 w sprawie rozpatrzenia uwag z I wyłożenia',
+        desc: 'Rozstrzygnięcie uwag złożonych podczas pierwszego wyłożenia (06.07–05.08.2026).',
+        type: 'bip',
+        badge: 'Zarządzenie',
+        url: 'https://bip.osielsko.pl/artykul/1431/22626/zarzadzenie-w-sprawie-rozpatrzenia-uwag-zlozonych-do-projektu-miejscowego-planu-zagospodarowania-przestrzennego'
+      },
+      {
+        date: '2026-07-03',
+        title: 'Publikacja projektu do I wyłożenia do publicznego wglądu',
+        desc: 'Pierwsze wyłożenie projektu planu wraz z prognozą oddziaływania na środowisko.',
+        type: 'bip',
+        badge: 'I wyłożenie',
+        url: 'https://bip.osielsko.pl/artykul/1431/22464/projekt-planu-miejscowego-wraz-z-prognoza-oddzialywania-na-srodowisko-wylozony-do-publicznego-wgladu'
+      },
+      {
+        date: '2026-02-18',
+        title: 'Przekazanie projektu do uzgodnień i opiniowania',
+        desc: 'Udostępnienie projektu aktu planowania przestrzennego organom opiniującym i uzgadniającym.',
+        type: 'bip',
+        badge: 'Uzgodnienia',
+        url: 'https://bip.osielsko.pl/artykul/1431/22046/projekt-aktu-planowania-przestrzennego-przekazywany-do-uzgodnien-i-opiniowania'
+      },
+      {
+        date: '2025-09-16',
+        title: 'Uchwała X/85/2022, dane przestrzenne i obwieszczenie o przystąpieniu',
+        desc: 'Publikacja dokumentów inicjujących procedurę MPZP „OSIELSKO IV” w BIP.',
+        type: 'bip',
+        badge: 'Przystąpienie',
+        url: 'https://bip.osielsko.pl/artykul/1431/21550/uchwala-o-przystapieniu-do-sporzadzenia-miejscowego-planu'
+      }
+    ];
+
+    const STORAGE_KEY = 'mpzp_osielsko_iv_notes_v1';
+    let userNotes = [];
+    try { userNotes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) {}
+
+    let viewYear = 2026;
+    let viewMonth = 11; // December 2026
+    let selectedDate = '2026-12-16';
+    let activeFilter = 'all';
+
+    function getAllEvents() {
+      return [...AUTO_EVENTS, ...BASE_EVENTS, ...userNotes].sort((a, b) => b.date.localeCompare(a.date));
+    }
+
+    function formatDatePL(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      return `${d} ${MONTH_NAMES[m - 1].toLowerCase()} ${y}`;
+    }
+
+    function renderCalendar() {
+      document.getElementById('monthLabel').textContent = `${MONTH_NAMES[viewMonth]} ${viewYear}`;
+      const grid = document.getElementById('calendarGrid');
+      grid.innerHTML = '';
+
+      const firstDay = new Date(viewYear, viewMonth, 1);
+      const startOffset = (firstDay.getDay() + 6) % 7;
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+      const events = getAllEvents();
+      const todayIso = new Date().toISOString().slice(0, 10);
+
+      for (let i = 0; i < startOffset; i++) {
+        grid.appendChild(document.createElement('div'));
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const dayEvents = events.filter(e => e.date === iso);
+        const isSelected = iso === selectedDate;
+        const isToday = iso === todayIso;
+        const isUrgent = dayEvents.some(e => e.urgent);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `relative h-8 rounded-lg flex items-center justify-center transition border ${
+          isSelected
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold'
+            : isToday
+              ? 'border-[var(--primary)] text-[var(--primary)] font-semibold bg-[var(--primary)]/10'
+              : 'border-transparent hover:bg-[var(--background)] text-[var(--foreground)]'
+        }`;
+        btn.textContent = day;
+
+        if (dayEvents.length > 0) {
+          const dot = document.createElement('span');
+          dot.className = `absolute bottom-1 w-1.5 h-1.5 rounded-full ${
+            isSelected ? 'bg-[var(--primary-foreground)]' : isUrgent ? 'bg-[var(--error)]' : 'bg-[var(--warning)]'
+          }`;
+          btn.appendChild(dot);
+        }
+
+        btn.addEventListener('click', () => {
+          selectedDate = iso;
+          renderCalendar();
+          renderSelectedDay();
+        });
+        grid.appendChild(btn);
+      }
+    }
+
+    function renderSelectedDay() {
+      document.getElementById('selectedDateLabel').textContent = formatDatePL(selectedDate);
+      const container = document.getElementById('selectedDayEvents');
+      const dayEvents = getAllEvents().filter(e => e.date === selectedDate);
+
+      if (dayEvents.length === 0) {
+        container.innerHTML = '<div class="text-[var(--muted-foreground)]">Brak zaplanowanych wydarzeń w tym dniu.</div>';
+        return;
+      }
+
+      container.innerHTML = dayEvents.map(e => `
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border ${e.urgent ? 'border-[var(--error)]/50' : 'border-[var(--border)]'}">
+          <div class="font-medium text-[var(--foreground)]">${e.title}</div>
+          ${e.desc ? `<div class="mt-0.5 text-[var(--muted-foreground)]">${e.desc}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function renderTimeline() {
+      const list = document.getElementById('timelineList');
+      const events = getAllEvents().filter(e => activeFilter === 'all' || e.type === activeFilter);
+
+      list.innerHTML = events.map(e => `
+        <div class="p-3 rounded-lg bg-[var(--background)] border ${e.urgent ? 'border-[var(--error)]/40' : 'border-[var(--border)]'} flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+          <div class="space-y-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono text-xs text-[var(--muted-foreground)]">${e.date}</span>
+              <span class="px-2 py-0.5 text-xs rounded-full ${
+                e.urgent
+                  ? 'bg-[var(--error)]/15 text-[var(--error)]'
+                  : e.type === 'upcoming'
+                    ? 'bg-[var(--primary)]/15 text-[var(--primary)]'
+                    : e.type === 'note'
+                      ? 'bg-[var(--success)]/15 text-[var(--success)]'
+                      : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'
+              }">${e.badge}</span>
+            </div>
+            <div class="text-xs font-semibold text-[var(--foreground)]">${e.title}</div>
+            ${e.desc ? `<div class="text-xs text-[var(--muted-foreground)]">${e.desc}</div>` : ''}
+          </div>
+          ${e.url ? `<a href="${e.url}" target="_blank" rel="noopener noreferrer" class="text-xs text-[var(--link)] hover:underline shrink-0">BIP ↗</a>` : ''}
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('prevMonth').addEventListener('click', () => {
+      viewMonth--;
+      if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+      renderCalendar();
+    });
+
+    document.getElementById('nextMonth').addEventListener('click', () => {
+      viewMonth++;
+      if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+      renderCalendar();
+    });
+
+    document.querySelectorAll('.jump-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const iso = btn.dataset.jump;
+        const [y, m] = iso.split('-').map(Number);
+        viewYear = y;
+        viewMonth = m - 1;
+        selectedDate = iso;
+        renderCalendar();
+        renderSelectedDay();
+      });
+    });
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          const isActive = b.dataset.filter === activeFilter;
+          b.className = isActive
+            ? 'filter-btn px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)]'
+            : 'filter-btn px-2.5 py-1 rounded-md border border-[var(--border)] text-[var(--muted-foreground)]';
+        });
+        renderTimeline();
+      });
+    });
+
+    document.getElementById('noteForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('noteInput');
+      const text = input.value.trim();
+      if (!text) return;
+      userNotes.push({
+        date: selectedDate,
+        title: text,
+        desc: 'Własna notatka zapisana lokalnie',
+        type: 'note',
+        badge: 'Notatka'
+      });
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userNotes)); } catch (err) {}
+      input.value = '';
+      renderCalendar();
+      renderSelectedDay();
+      renderTimeline();
+    });
+
+    renderCalendar();
+    renderSelectedDay();
+    renderTimeline();
+  </script>
+</body>
+</html>

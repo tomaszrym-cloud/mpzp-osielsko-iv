@@ -1,0 +1,62 @@
+name: Daily MPZP Osielsko IV Monitor
+
+on:
+  schedule:
+    # 08:00 Europe/Warsaw: 06:00 UTC (CEST) and 07:00 UTC (CET); guarded by local hour check below
+    - cron: "0 6 * * *"
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Europe/Warsaw hour (08:00)
+        id: tzcheck
+        run: |
+          HOUR=$(TZ="Europe/Warsaw" date +%H)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$HOUR" != "08" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping: current Europe/Warsaw hour is $HOUR (not 08)."
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.tzcheck.outputs.run == 'true'
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        if: steps.tzcheck.outputs.run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run MPZP monitor
+        if: steps.tzcheck.outputs.run == 'true'
+        id: monitor
+        run: python3 monitor.py
+
+      - name: Commit and push updated dashboard & state
+        if: steps.tzcheck.outputs.run == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update MPZP Osielsko IV monitor ($(TZ='Europe/Warsaw' date +%Y-%m-%d))"
+            git push
+          fi
+
+      - name: Create notification Issue on change
+        if: steps.tzcheck.outputs.run == 'true' && steps.monitor.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --title "🔔 ZMIANA w MPZP Osielsko IV (12 MNW) — ${{ steps.monitor.outputs.date }}" \
+            --body-file report.md
