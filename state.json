@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-06T08:00:00+01:00",
+  "last_checked": "2026-12-07T08:13:38+01:00",
   "bip_articles": {
     "22865": {
       "date": "2026-12-02",
@@ -48,6 +48,6 @@
     }
   },
   "auto_events": [],
-  "emapa_11942_hash": "",
-  "emapa_wykaz_hash": ""
+  "emapa_11942_hash": "0f2ac48945b9a939",
+  "emapa_wykaz_hash": "f5f0ece7bc7785b2"
 }
