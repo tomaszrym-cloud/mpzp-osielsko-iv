@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-07T08:13:38+01:00",
+  "last_checked": "2026-12-09T08:29:31+01:00",
   "bip_articles": {
     "22865": {
       "date": "2026-12-02",
@@ -47,7 +47,17 @@
       "url": "https://bip.osielsko.pl/artykul/1431/21550/uchwala-o-przystapieniu-do-sporzadzenia-miejscowego-planu"
     }
   },
-  "auto_events": [],
-  "emapa_11942_hash": "0f2ac48945b9a939",
+  "auto_events": [
+    {
+      "date": "2026-12-09",
+      "title": "Aktualizacja karty legislacyjnej APP (11942) w e-mapa",
+      "desc": "Wykryto zmianę treści na stronie osielsko.e-mapa.net/legislacja/mpzp/11942.html.",
+      "type": "bip",
+      "badge": "e-mapa",
+      "url": "https://osielsko.e-mapa.net/legislacja/mpzp/11942.html",
+      "source": "emapa"
+    }
+  ],
+  "emapa_11942_hash": "b0ac302d86da25b6",
   "emapa_wykaz_hash": "f5f0ece7bc7785b2"
 }
